@@ -71,9 +71,12 @@
           {% if post.codeurl %} | {% endif %}
         {% endif %}
         {% if post.codeurl %}
-          <a href="{{ post.codeurl }}">GitHub</a>
+          <a href="{{ post.codeurl }}">Code: {{ post.code_status | default: 'Open source' }} (GitHub)</a>
         {% endif %}
       </p>
+    {% endif %}
+    {% if post.code_status and post.codeurl == nil %}
+      <p>Code: {{ post.code_status }}</p>
     {% endif %}
 
   </article>

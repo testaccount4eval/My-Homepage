@@ -57,7 +57,7 @@ layout: default
             {%- if page.paperurl -%}{% unless first %} | {% endunless %}<a href="{{ page.paperurl }}">Download Paper</a>{% assign first = false %}{%- endif -%}
             {%- if page.slidesurl -%}{% unless first %} | {% endunless %}<a href="{{ page.slidesurl }}">Download Slides</a>{% assign first = false %}{%- endif -%}
             {%- if page.bibtexurl -%}{% unless first %} | {% endunless %}<a href="{{ page.bibtexurl }}">Download Bibtex</a>{% assign first = false %}{%- endif -%}
-            {%- if page.codeurl -%}{% unless first %} | {% endunless %}<a href="{{ page.codeurl }}" target="_blank" rel="noopener">Code (GitHub)</a>{% assign first = false %}{%- endif -%}
+            {%- if page.codeurl -%}{% unless first %} | {% endunless %}<a href="{{ page.codeurl }}" target="_blank" rel="noopener">Code: {{ page.code_status | default: 'Open source' }} (GitHub)</a>{% assign first = false %}{%- endif -%}
           </p>
         {%- elsif has_any_link -%}
           <p style="font-size: smaller">
@@ -65,9 +65,12 @@ layout: default
             {%- if page.paperurl -%}{% unless first %} | {% endunless %}<a href="{{ page.paperurl }}">Download Paper</a>{% assign first = false %}{%- endif -%}
             {%- if page.slidesurl -%}{% unless first %} | {% endunless %}<a href="{{ page.slidesurl }}">Download Slides</a>{% assign first = false %}{%- endif -%}
             {%- if page.bibtexurl -%}{% unless first %} | {% endunless %}<a href="{{ page.bibtexurl }}">Download Bibtex</a>{% assign first = false %}{%- endif -%}
-            {%- if page.codeurl -%}{% unless first %} | {% endunless %}<a href="{{ page.codeurl }}" target="_blank" rel="noopener">Code (GitHub)</a>{% assign first = false %}{%- endif -%}
+            {%- if page.codeurl -%}{% unless first %} | {% endunless %}<a href="{{ page.codeurl }}" target="_blank" rel="noopener">Code: {{ page.code_status | default: 'Open source' }} (GitHub)</a>{% assign first = false %}{%- endif -%}
           </p>
         {%- endif -%}
+        {% if page.code_status and page.codeurl == nil %}
+          <p style="font-size: smaller">Code: {{ page.code_status }}</p>
+        {% endif %}
 
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
